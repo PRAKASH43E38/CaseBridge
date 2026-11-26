@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "harnesses": {
+    "claude": {
+      "id": "claude",
+      "name": "Claude Code",
+      "binary": "claude",
+      "version_args": ["--version"],
+      "formats": ["anthropic"],
+      "strategy": "env",
+      "isolation": "process-environment",
+      "install_hint": "npm install -g @anthropic-ai/claude-code",
+      "docs_url": "https://docs.anthropic.com/en/docs/claude-code",
+      "notes": "Uses ANTHROPIC_BASE_URL and ANTHROPIC_AUTH_TOKEN/ANTHROPIC_API_KEY for the lifetime of the process. No user settings file is modified."
+    },
+    "opencode": {
+      "id": "opencode",
+      "name": "OpenCode",
+      "binary": "opencode",
+      "version_args": ["--version"],
+      "formats": ["openai", "anthropic", "google"],
+      "strategy": "config-env",
+      "isolation": "OPENCODE_CONFIG overlay",
+      "install_hint": "curl -fsSL https://opencode.ai/install | bash",
+      "docs_url": "https://opencode.ai/docs/providers/",
+      "notes": "A generated config is merged through OPENCODE_CONFIG. The user's global config and plugins remain active."
+    },
+    "codex": {
+      "id": "codex",
+      "name": "Codex CLI",
+      "binary": "codex",
+      "version_args": ["--version"],
+      "formats": ["openai"],
+      "requires_responses": true,
+      "strategy": "config-overrides",
+      "isolation": "-c invocation overrides",
+      "install_hint": "npm install -g @openai/codex",
+      "docs_url": "https://developers.openai.com/codex/local-config",
+      "notes": "Codex requires the OpenAI Responses API. Provider and model are supplied with -c overrides; the user's config.toml is not rewritten."
+    },
+    "gemini": {
+      "id": "gemini",
+      "name": "Gemini CLI",
+      "binary": "gemini",
+      "version_args": ["--version"],
+      "formats": ["google"],
+      "strategy": "home-overlay",
+      "isolation": "GEMINI_CLI_HOME overlay",
+      "install_hint": "npm install -g @google/gemini-cli",
+      "docs_url": "https://github.com/google-gemini/gemini-cli",
+      "notes": "A generated GEMINI_CLI_HOME merges the user's settings with API-key auth and the selected model. Extensions/history are symlinked where safe."
+    }
+  }
+}

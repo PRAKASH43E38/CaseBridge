@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "overrides": {
+    "claude": {
+      "openrouter": {
+        "status": "unsupported",
+        "reason": "Claude Code speaks the Anthropic Messages API. OpenRouter exposes OpenAI Chat Completions/Responses, not Anthropic Messages."
+      },
+      "openai": {
+        "status": "unsupported",
+        "reason": "Claude Code does not natively consume the OpenAI Chat Completions or Responses API."
+      },
+      "gemini": {
+        "status": "unsupported",
+        "reason": "Claude Code does not consume the Gemini generateContent API."
+      },
+      "nvidia": {
+        "status": "unsupported",
+        "reason": "The NVIDIA-hosted cloud endpoint does not serve Anthropic Messages for its public model catalog. Use an Anthropic-compatible bridge registered as custom-anthropic if required."
+      }
+    },
+    "codex": {
+      "nvidia": {
+        "status": "conditional",
+        "reason": "Codex requires the Responses API. NVIDIA's hosted catalog only exposes /v1/responses for a subset of models; Case CLI probes endpoint/model support before launch."
+      },
+      "anthropic": {
+        "status": "unsupported",
+        "reason": "Codex speaks the OpenAI Responses API, not Anthropic Messages."
+      },
+      "gemini": {
+        "status": "unsupported",
+        "reason": "Codex speaks the OpenAI Responses API, not Gemini generateContent."
+      },
+      "custom-anthropic": {
+        "status": "unsupported",
+        "reason": "Codex cannot consume an Anthropic Messages endpoint directly."
+      },
+      "custom-gemini": {
+        "status": "unsupported",
+        "reason": "Codex cannot consume a Gemini endpoint directly."
+      }
+    },
+    "gemini": {
+      "nvidia": {
+        "status": "unsupported",
+        "reason": "Gemini CLI speaks the Gemini generateContent API."
+      },
+      "openrouter": {
+        "status": "unsupported",
+        "reason": "Gemini CLI speaks the Gemini generateContent API."
+      },
+      "zai": {
+        "status": "unsupported",
+        "reason": "Gemini CLI speaks the Gemini generateContent API."
+      },
+      "anthropic": {
+        "status": "unsupported",
+        "reason": "Gemini CLI speaks the Gemini generateContent API."
+      },
+      "openai": {
+        "status": "unsupported",
+        "reason": "Gemini CLI speaks the Gemini generateContent API."
+      },
+      "custom-openai": {
+        "status": "unsupported",
+        "reason": "Gemini CLI does not consume OpenAI-compatible chat completions."
+      },
+      "custom-anthropic": {
+        "status": "unsupported",
+        "reason": "Gemini CLI does not consume Anthropic Messages."
+      }
+    },
+    "opencode": {
+      "nvidia": {
+        "status": "supported",
+        "reason": "OpenCode's @ai-sdk/openai-compatible provider targets NVIDIA's OpenAI-compatible /v1/chat/completions endpoint."
+      },
+      "openrouter": {
+        "status": "supported",
+        "reason": "OpenCode's OpenAI-compatible provider targets OpenRouter's /api/v1/chat/completions endpoint."
+      },
+      "zai": {
+        "status": "supported",
+        "reason": "OpenCode can use Z.ai's OpenAI-compatible or Anthropic-compatible endpoint."
+      },
+      "anthropic": {
+        "status": "supported",
+        "reason": "OpenCode's @ai-sdk/anthropic provider targets the Anthropic Messages API."
+      },
+      "openai": {
+        "status": "supported",
+        "reason": "OpenCode's OpenAI-compatible provider targets the OpenAI Chat Completions API."
+      },
+      "gemini": {
+        "status": "supported",
+        "reason": "OpenCode's @ai-sdk/google provider targets the Gemini API."
+      },
+      "custom-openai": {
+        "status": "conditional",
+        "reason": "Custom OpenAI-compatible endpoints are supported, but model capabilities and tool calling are unverified until tested."
+      },
+      "custom-anthropic": {
+        "status": "conditional",
+        "reason": "Custom Anthropic-compatible endpoints are supported, but model capabilities and tool calling are unverified until tested."
+      },
+      "custom-gemini": {
+        "status": "conditional",
+        "reason": "Custom Gemini-compatible endpoints are supported, but model capabilities and tool calling are unverified until tested."
+      }
+    }
+  },
+  "bridge_notes": {
+    "claude_openai_bridge": "To use OpenAI-only providers with Claude Code, run an Anthropic-compatible bridge (for example claude-code-router or LiteLLM) and register its URL as the custom-anthropic provider."
+  }
+}

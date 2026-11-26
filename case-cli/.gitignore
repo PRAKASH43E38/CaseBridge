@@ -1,0 +1,18 @@
+# Runtime data - NEVER commit
+data/
+logs/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Test artifacts
+/tmp/test_case_cli.sh
